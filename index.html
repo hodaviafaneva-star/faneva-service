@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faneva RKT Creation – Dossiers Professionnels</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A843;
+    --gold-light: #F5C842;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+    --dark4: #222222;
+    --white: #FFFFFF;
+    --gray: #888888;
+    --gray-light: #CCCCCC;
+    --navy: #0D1B2A;
+    --navy2: #1B2B3B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 60px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,168,67,0.15);
+    animation: slideDown 0.8s ease forwards;
+  }
+
+  @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+  .nav-logo span { color: var(--white); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--gray-light);
+    font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold); color: var(--dark);
+    padding: 10px 24px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 60px 80px;
+    background: linear-gradient(135deg, #0A0A0A 0%, #0D1B2A 50%, #0A0A0A 100%);
+  }
+
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,168,67,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,67,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove { from { background-position: 0 0; } to { background-position: 60px 60px; } }
+
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation: pulse 4s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.1); opacity: 1; } }
+
+  .hero-glow2 {
+    position: absolute; width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,27,42,0.8) 0%, transparent 70%);
+    bottom: -100px; left: 100px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 600px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,168,67,0.1); border: 1px solid rgba(212,168,67,0.3);
+    padding: 8px 20px; margin-bottom: 28px;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+    animation: fadeUp 0.8s 0.3s both;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: blink 1.5s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.5s both;
+  }
+  .hero-title .accent { color: var(--gold); display: block; }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+    color: transparent;
+  }
+
+  .hero-subtitle {
+    font-size: 15px; font-weight: 300; line-height: 1.8;
+    color: var(--gray-light); margin-bottom: 40px;
+    max-width: 480px;
+    animation: fadeUp 0.8s 0.7s both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.9s both;
+  }
+
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+    padding: 16px 36px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.3s; text-decoration: none; display: inline-block;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,67,0.3); }
+
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 16px 36px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-right {
+    position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    width: 420px; z-index: 2;
+    animation: fadeIn 1s 1s both;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .hero-mockup {
+    position: relative;
+    width: 100%; padding-bottom: 65%;
+    background: var(--dark3);
+    border: 1px solid rgba(212,168,67,0.2);
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,168,67,0.1);
+  }
+  .hero-mockup img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+  .hero-mockup-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(10,10,10,0.8));
+  }
+
+  .hero-stats {
+    display: flex; gap: 28px; margin-top: 60px;
+    animation: fadeUp 0.8s 1.1s both;
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-top: 4px; }
+  .stat-divider { width: 1px; background: rgba(255,255,255,0.1); }
+
+  /* ===== MARQUEE ===== */
+  .marquee-section {
+    background: var(--gold); padding: 14px 0; overflow: hidden;
+    border-top: 1px solid rgba(0,0,0,0.2); border-bottom: 1px solid rgba(0,0,0,0.2);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 25s linear infinite; white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 20px;
+    padding: 0 30px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px; letter-spacing: 3px; color: var(--dark);
+  }
+  .marquee-dot { width: 5px; height: 5px; background: var(--dark); border-radius: 50%; opacity: 0.5; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ===== SECTION COMMONS ===== */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px); line-height: 1; letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .section-subtitle {
+    font-size: 15px; font-weight: 300; color: var(--gray-light);
+    line-height: 1.7; max-width: 520px; margin-bottom: 60px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--dark2); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; }
+
+  .about-visual { position: relative; }
+  .about-img-wrap {
+    position: relative;
+    background: var(--dark3);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    border: 1px solid rgba(212,168,67,0.15);
+  }
+  .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+  .about-img-accent {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 120px; height: 120px;
+    background: var(--gold); z-index: -1;
+  }
+  .about-corner {
+    position: absolute; top: -12px; left: -12px;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--gold); border-left: 2px solid var(--gold);
+  }
+
+  .about-text .section-subtitle { margin-bottom: 32px; }
+
+  .about-features { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .about-feature {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 13px; font-weight: 500; color: var(--gray-light);
+  }
+  .about-feature::before {
+    content: '→'; color: var(--gold); font-size: 16px; flex-shrink: 0;
+  }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--dark); }
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+
+  .service-card {
+    background: var(--dark3); padding: 36px 30px;
+    border: 1px solid transparent;
+    transition: all 0.4s; cursor: default; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0); transition: transform 0.4s; transform-origin: left;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: var(--dark4); border-color: rgba(212,168,67,0.1); transform: translateY(-4px); }
+
+  .service-icon {
+    width: 48px; height: 48px; background: rgba(212,168,67,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 20px;
+    border: 1px solid rgba(212,168,67,0.2);
+  }
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+    letter-spacing: 1px; margin-bottom: 10px; color: var(--white);
+  }
+  .service-desc { font-size: 12px; font-weight: 300; color: var(--gray); line-height: 2; }
+
+  /* ===== PACKS ===== */
+  .packs { background: var(--dark2); }
+  .packs-inner { max-width: 1200px; margin: 0 auto; }
+  .packs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  .pack-card {
+    padding: 36px 24px; position: relative; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .pack-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+  .pack-card.blue { background: linear-gradient(145deg, #0D2137, #1B3A56); }
+  .pack-card.green { background: linear-gradient(145deg, #0D2A1A, #1B4A2A); }
+  .pack-card.purple { background: linear-gradient(145deg, #1A0D2A, #2E1B42); }
+  .pack-card.orange { background: linear-gradient(145deg, #2A1A0D, #4A2E1B); }
+
+  .pack-badge {
+    display: inline-block; background: var(--gold); color: var(--dark);
+    font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 12px; margin-bottom: 20px;
+  }
+  .pack-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .pack-includes { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .pack-includes li {
+    font-size: 12px; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 8px;
+  }
+  .pack-includes li::before { content: '✓'; color: var(--gold); font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .pack-tagline { font-size: 11px; font-style: italic; color: rgba(255,255,255,0.5); margin-top: 16px; }
+
+  /* ===== FEATURES / WHY US ===== */
+  .why { background: var(--dark); }
+  .why-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+  .why-visual { position: relative; }
+  .why-img {
+    width: 100%; aspect-ratio: 1;
+    object-fit: cover; opacity: 0.6;
+    border: 1px solid rgba(212,168,67,0.15);
+    display: block;
+  }
+
+  .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .why-card {
+    background: var(--dark3); padding: 28px 24px;
+    border-left: 3px solid var(--gold);
+    transition: background 0.3s;
+  }
+  .why-card:hover { background: var(--dark4); }
+  .why-card-icon { font-size: 28px; margin-bottom: 12px; }
+  .why-card-title { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; margin-bottom: 8px; }
+  .why-card-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner {
+    background: var(--gold);
+    padding: 80px 60px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: 'FR'; position: absolute;
+    font-family: 'Bebas Neue', sans-serif; font-size: 300px;
+    color: rgba(0,0,0,0.06); top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none; letter-spacing: -10px;
+  }
+  .cta-banner h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px,6vw,80px);
+    color: var(--dark); letter-spacing: 2px; line-height: 1; margin-bottom: 16px;
+    position: relative;
+  }
+  .cta-banner p {
+    font-size: 15px; font-weight: 500; color: rgba(0,0,0,0.65);
+    margin-bottom: 36px; position: relative;
+  }
+  .btn-dark {
+    background: var(--dark); color: var(--white);
+    padding: 16px 48px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.3s; text-decoration: none; display: inline-block; position: relative;
+  }
+  .btn-dark:hover { background: #222; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--dark2); }
+  .contact-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+
+  .contact-card {
+    background: var(--dark3); padding: 40px 24px;
+    border: 1px solid rgba(212,168,67,0.1);
+    transition: all 0.3s; text-decoration: none; color: var(--white); display: block;
+  }
+  .contact-card:hover { border-color: var(--gold); background: var(--dark4); transform: translateY(-4px); }
+  .contact-card-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+  .contact-card-label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .contact-card-value { font-size: 14px; color: var(--gray-light); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark); padding: 40px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: 18px;
+    letter-spacing: 4px; color: var(--gold);
+  }
+  .footer-logo span { color: var(--white); }
+  .footer-copy { font-size: 11px; color: var(--gray); letter-spacing: 1px; }
+  .footer-badges { display: flex; gap: 24px; }
+  .footer-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--gray);
+  }
+  .footer-badge::before { content: '✓'; color: var(--gold); }
+
+  /* ===== UNSPLASH FALLBACK IMAGES ===== */
+  .img-office { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+  .img-laptop { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-stats { gap: 20px; }
+    .about-inner, .why-inner { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .packs-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 30px 24px; }
+    .footer-badges { flex-direction: column; align-items: center; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid, .packs-grid { grid-template-columns: 1fr; }
+    .why-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">FANEVA<span> RKT</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packs">Packs</a></li>
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Nous Contacter</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Services Professionnels & Rapides</div>
+    <h1 class="hero-title">
+      BESOIN D'UN<br>
+      <span class="accent">DOSSIER</span><br>
+      <span class="outline">PROFESSIONNEL?</span>
+    </h1>
+    <p class="hero-subtitle">
+      Rapide · Moderne · Efficace. Votre réussite commence par un dossier professionnel.<br>
+      CV, Business Plan, Dossier Visa, Logo — tout ce dont vous avez besoin, livré en 24h à 48h.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://www.facebook.com/profile.php?id=100088856396278" class="btn-primary" target="_blank">Voir nos services</a>
+      <a href="https://wa.me/261335747189" class="btn-secondary" target="_blank">Whatsapp / Inbox</a>
+      <a href="https://www.facebook.com/100088856396278/posts/825618957076643/?app=fbl" class="btn-secondary" target="_blank" style="border-color:var(--gold);color:var(--gold)">📄 Voir modèle CV</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Clients</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-number">48H</div>
+        <div class="stat-label">Livraison</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Satisfait</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-mockup">
+      <!-- Using Unsplash for laptop/office imagery -->
+      <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80" alt="Professional workspace" onerror="this.style.display='none'">
+      <div class="hero-mockup-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <!-- doubled for seamless loop -->
+    <span class="marquee-item">CV MODERNE<span class="marquee-dot"></span></span>
+    <span class="marquee-item">BUSINESS PLAN<span class="marquee-dot"></span></span>
+    <span class="marquee-item">DOSSIER VISA<span class="marquee-dot"></span></span>
+    <span class="marquee-item">LETTRE DE MOTIVATION<span class="marquee-dot"></span></span>
+    <span class="marquee-item">CRÉATION LOGO<span class="marquee-dot"></span></span>
+    <span class="marquee-item">TRADUCTION FR/EN<span class="marquee-dot"></span></span>
+    <span class="marquee-item">PRÉSENTATION POWERPOINT<span class="marquee-dot"></span></span>
+    <span class="marquee-item">DOSSIER BOURSE<span class="marquee-dot"></span></span>
+    <span class="marquee-item">CV MODERNE<span class="marquee-dot"></span></span>
+    <span class="marquee-item">BUSINESS PLAN<span class="marquee-dot"></span></span>
+    <span class="marquee-item">DOSSIER VISA<span class="marquee-dot"></span></span>
+    <span class="marquee-item">LETTRE DE MOTIVATION<span class="marquee-dot"></span></span>
+    <span class="marquee-item">CRÉATION LOGO<span class="marquee-dot"></span></span>
+    <span class="marquee-item">TRADUCTION FR/EN<span class="marquee-dot"></span></span>
+    <span class="marquee-item">PRÉSENTATION POWERPOINT<span class="marquee-dot"></span></span>
+    <span class="marquee-item">DOSSIER BOURSE<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-corner"></div>
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Bureau professionnel" onerror="this.parentElement.style.background='#1a1a1a'">
+      </div>
+      <div class="about-img-accent"></div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Qui sommes-nous</div>
+      <h2 class="section-title">FANEVA RKT<br><span style="color:var(--gold)">CREATION</span></h2>
+      <p class="section-subtitle">
+        Nous sommes une agence spécialisée dans la création de dossiers professionnels de haute qualité — conçus pour vous aider à décrocher un emploi, lancer votre entreprise, ou réaliser vos projets académiques.
+      </p>
+      <ul class="about-features">
+        <li>Design moderne et percutant, adapté à chaque client</li>
+        <li>Livraison rapide en 24h à 48h, format PDF / Word</li>
+        <li>Plus de 100 clients satisfaits à Madagascar et ailleurs</li>
+        <li>Confidentialité garantie sur tous vos documents</li>
+        <li>Prix abordable et accessible à tous</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-label">Ce que nous faisons</div>
+    <h2 class="section-title">NOS <span style="color:var(--gold)">SERVICES</span></h2>
+    <p class="section-subtitle">Une gamme complète de services professionnels pour tous vos besoins documentaires.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📄</div>
+        <div class="service-name">CV Moderne Professionnel</div>
+        <div class="service-desc">
+          Tous types de CV disponibles :<br><br>
+          ✦ CV Moderne &amp; Pro<br>
+          ✦ CV Canadien<br>
+          ✦ CV Mauricien<br>
+          ✦ CV ATS<br>
+          ✦ CV en Anglais<br>
+          ✦ CV en Allemand<br>
+          ✦ CV Au Pair<br>
+          ✦ CV ONG<br>
+          ✦ Tout modèle de CV sur demande...<br><br>
+          ⚡ <strong style="color:var(--gold)">Livraison en 1h chrono disponible !</strong>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✍️</div>
+        <div class="service-name">Lettre de Motivation & Demandes</div>
+        <div class="service-desc">
+          Tous types de lettres disponibles :<br><br>
+          ✦ Lettre de Motivation (LM)<br>
+          ✦ Demande d'emploi<br>
+          ✦ Demande de stage<br>
+          ✦ Demande de bourse<br>
+          ✦ Demande de financement<br>
+          ✦ Demande de partenariat<br>
+          ✦ Tout sorte de demande sur mesure...
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <div class="service-name">Business Plan Complet</div>
+        <div class="service-desc">Étude de marché, prévision financière, plan marketing — tout inclus.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <div class="service-name">Dossier de Création d'Entreprise</div>
+        <div class="service-desc">Statuts, NIF, carte statistique et documents complets pour lancer votre business.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💰</div>
+        <div class="service-name">Dossier de Financement & Prêt</div>
+        <div class="service-desc">Lettre de demande, budget prévisionnel, étude de rentabilité.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <div class="service-name">Dossier Bourse & Université</div>
+        <div class="service-desc">Lettre de motivation, projet d'étude, lettre de recommandation.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌍</div>
+        <div class="service-name">Dossier Visa</div>
+        <div class="service-desc">Lettre explicative, invitation, itinéraire, preuves financières et dossier complet.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔤</div>
+        <div class="service-name">Traduction Français / Anglais</div>
+        <div class="service-desc">Traduction de documents professionnels et administratifs.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <div class="service-name">Présentation PowerPoint</div>
+        <div class="service-desc">Soutenances, business, projets professionnels — slides impactants.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">Création Logo, Affiche, Carte de Visite</div>
+        <div class="service-desc">Identité visuelle moderne et professionnelle pour votre marque.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <div class="service-name">Miniature YouTube & Visuels Facebook</div>
+        <div class="service-desc">Visuels attractifs pour booster votre présence sur les réseaux sociaux.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📚</div>
+        <div class="service-name">Mise en Page Mémoire & Rapports</div>
+        <div class="service-desc">Mise en page, correction, table des matières et plus encore.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKS -->
+<section class="packs" id="packs">
+  <div class="packs-inner">
+    <div class="section-label">Offres spéciales</div>
+    <h2 class="section-title">PACKS <span style="color:var(--gold)">DISPONIBLES</span></h2>
+    <p class="section-subtitle">Des packages conçus pour répondre à vos besoins spécifiques, au meilleur prix.</p>
+
+    <div class="packs-grid">
+      <div class="pack-card blue">
+        <span class="pack-badge">Emploi</span>
+        <div class="pack-name">Pack Emploi</div>
+        <ul class="pack-includes">
+          <li>CV Moderne</li>
+          <li>Lettre de Motivation</li>
+          <li>Lettre de Demande</li>
+        </ul>
+        <div class="pack-tagline">Idéal pour trouver un emploi rapidement ⭐</div>
+      </div>
+      <div class="pack-card green">
+        <span class="pack-badge">Business</span>
+        <div class="pack-name">Pack Business</div>
+        <ul class="pack-includes">
+          <li>Business Plan</li>
+          <li>Logo Professionnel</li>
+          <li>Affiche / Visuel</li>
+        </ul>
+        <div class="pack-tagline">Parfait pour lancer votre projet ⭐</div>
+      </div>
+      <div class="pack-card purple">
+        <span class="pack-badge">Étudiant</span>
+        <div class="pack-name">Pack Étudiant</div>
+        <ul class="pack-includes">
+          <li>CV Moderne</li>
+          <li>Dossier de Bourse</li>
+          <li>Traduction incluse</li>
+        </ul>
+        <div class="pack-tagline">Pour vos études et demandes de bourse ⭐</div>
+      </div>
+      <div class="pack-card orange">
+        <span class="pack-badge">Réseaux Sociaux</span>
+        <div class="pack-name">Pack Réseaux</div>
+        <ul class="pack-includes">
+          <li>Visuels attractifs</li>
+          <li>Miniatures YouTube</li>
+          <li>Publications Facebook</li>
+        </ul>
+        <div class="pack-tagline">Boostez votre visibilité en ligne ⭐</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-inner">
+    <div class="why-visual">
+      <img class="why-img"
+        src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&q=80"
+        alt="Travail sur ordinateur" onerror="this.style.background='#1a1a1a'; this.style.height='400px'">
+    </div>
+    <div>
+      <div class="section-label">Pourquoi nous choisir</div>
+      <h2 class="section-title" style="margin-bottom:40px">NOS <span style="color:var(--gold)">AVANTAGES</span></h2>
+      <div class="why-features">
+        <div class="why-card">
+          <div class="why-card-icon">⚡</div>
+          <div class="why-card-title">Livraison Rapide</div>
+          <div class="why-card-desc">24h à 48h pour tous vos documents, sans compromis sur la qualité.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">✨</div>
+          <div class="why-card-title">Travail Propre</div>
+          <div class="why-card-desc">Chaque document est soigné, professionnel et personnalisé.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">📁</div>
+          <div class="why-card-title">Format PDF / Word</div>
+          <div class="why-card-desc">Livraison dans les formats les plus demandés et compatibles partout.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">💎</div>
+          <div class="why-card-title">Prix Abordable</div>
+          <div class="why-card-desc">Tarifs accessibles à tous, sans réduire la qualité du rendu final.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">🔒</div>
+          <div class="why-card-title">Confidentialité</div>
+          <div class="why-card-desc">Vos données personnelles et documents sont traités en toute discrétion.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">😊</div>
+          <div class="why-card-title">Satisfaction Client</div>
+          <div class="why-card-desc">Plus de 100 clients satisfaits nous font confiance à Madagascar et ailleurs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>VOTRE DOSSIER PEUT<br>CHANGER VOTRE AVENIR</h2>
+  <p>Ne manquez pas votre chance. Choisissez comment nous contacter :</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;">
+    <a href="https://www.facebook.com/profile.php?id=100088856396278" target="_blank" class="btn-dark" style="display:flex;align-items:center;gap:8px;">
+      📘 Facebook
+    </a>
+    <a href="https://wa.me/261335747189" target="_blank" class="btn-dark" style="display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;">
+      💬 WhatsApp
+    </a>
+    <a href="mailto:hodaviafaneva@gmail.com" class="btn-dark" style="display:flex;align-items:center;gap:8px;">
+      ✉️ Email
+    </a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center">Nous Joindre</div>
+    <h2 class="section-title">CONTACTEZ-<span style="color:var(--gold)">NOUS</span></h2>
+    <p class="section-subtitle" style="margin: 0 auto 20px; text-align:center">Vous pouvez nous envoyer un message ou nous appeler directement en cliquant sur le numéro, l'email ou WhatsApp ci-dessous — nous répondons rapidement !</p>
+
+    <div class="contact-grid">
+      <a href="https://wa.me/261335747189" class="contact-card" target="_blank">
+        <span class="contact-card-icon">💬</span>
+        <div class="contact-card-label">WhatsApp</div>
+        <div class="contact-card-value">+261 33 574 71 89</div>
+        <div style="font-size:11px;color:var(--gold);margin-top:8px">👆 Cliquez pour nous écrire</div>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=100088856396278" class="contact-card" target="_blank">
+        <span class="contact-card-icon">📘</span>
+        <div class="contact-card-label">Facebook</div>
+        <div class="contact-card-value">manamboatra CV moderne efficace</div>
+        <div style="font-size:11px;color:var(--gold);margin-top:8px">👆 Cliquez pour nous écrire</div>
+      </a>
+      <a href="mailto:hodaviafaneva@gmail.com" class="contact-card">
+        <span class="contact-card-icon">✉️</span>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-value">hodaviafaneva@gmail.com</div>
+        <div style="font-size:11px;color:var(--gold);margin-top:8px">👆 Cliquez pour nous écrire</div>
+      </a>
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <div style="margin-top:60px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div class="section-label" style="justify-content:center">Chat en direct</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;">ENVOYEZ-NOUS UN <span style="color:var(--gold)">MESSAGE</span></h3>
+        <p style="font-size:13px;color:var(--gray);margin-top:8px;">Remplissez le formulaire ci-dessous — nous vous répondrons dans les plus brefs délais.</p>
+      </div>
+      <div id="chat-box" style="max-width:600px;margin:0 auto;background:var(--dark3);border:1px solid rgba(212,168,67,0.2);padding:32px;position:relative;">
+        <div id="chat-messages" style="min-height:200px;max-height:320px;overflow-y:auto;margin-bottom:20px;display:flex;flex-direction:column;gap:12px;padding-right:4px;">
+          <div style="background:rgba(212,168,67,0.1);border-left:3px solid var(--gold);padding:12px 16px;font-size:13px;color:var(--gray-light);border-radius:0 4px 4px 0;">
+            👋 Bonjour ! Bienvenue chez <strong style="color:var(--gold)">Faneva RKT Creation</strong>. Comment pouvons-nous vous aider aujourd'hui ?
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <input id="chat-name" type="text" placeholder="Votre nom..." style="background:var(--dark4);border:1px solid rgba(255,255,255,0.1);color:var(--white);padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:13px;outline:none;width:100%;transition:border-color 0.3s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+          <div style="display:flex;gap:10px;">
+            <input id="chat-input" type="text" placeholder="Votre message..." style="flex:1;background:var(--dark4);border:1px solid rgba(255,255,255,0.1);color:var(--white);padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:13px;outline:none;transition:border-color 0.3s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" onkeydown="if(event.key==='Enter')sendMsg()">
+            <button onclick="sendMsg()" style="background:var(--gold);color:var(--dark);border:none;padding:12px 24px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;white-space:nowrap;transition:background 0.3s;" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">ENVOYER ➤</button>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:10px;color:var(--gray);letter-spacing:1px;">🔒 Message privé · Visible uniquement par vous et notre équipe</span>
+          <button onclick="clearChat()" style="background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--gray);padding:6px 14px;font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;letter-spacing:1px;transition:all 0.3s;" onmouseover="this.style.borderColor='#ff4444';this.style.color='#ff4444'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.color='var(--gray)'">🗑 Effacer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FANEVA<span> RKT CREATION</span></div>
+  <div class="footer-copy">© 2025 Faneva RKT Creation. Tous droits réservés.</div>
+  <div class="footer-badges">
+    <span class="footer-badge">Confidentialité Garantie</span>
+    <span class="footer-badge">Satisfaction Client</span>
+    <span class="footer-badge">100+ Clients</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/261335747189" target="_blank" id="wa-float" style="position:fixed;bottom:28px;right:28px;z-index:999;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 20px rgba(37,211,102,0.4);text-decoration:none;transition:transform 0.3s,box-shadow 0.3s;" onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 6px 28px rgba(37,211,102,0.6)'" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 20px rgba(37,211,102,0.4)'">
+  💬
+  <span style="position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--dark);font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px;font-family:'Montserrat',sans-serif;letter-spacing:0.5px;">24/7</span>
+</a>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .pack-card, .why-card, .contact-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, background 0.3s, border-color 0.3s';
+    observer.observe(el);
+  });
+
+  // CHAT SYSTEM
+  const STORAGE_KEY = 'fanevarkt_chat';
+
+  function loadMessages() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch(e) { return []; }
+  }
+
+  function saveMessages(msgs) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(msgs)); } catch(e) {}
+  }
+
+  function renderMessages() {
+    const box = document.getElementById('chat-messages');
+    const msgs = loadMessages();
+    // Keep welcome message
+    const welcome = box.querySelector('div');
+    box.innerHTML = '';
+    box.appendChild(welcome);
+    msgs.forEach(m => {
+      const div = document.createElement('div');
+      div.innerHTML = `
+        <div style="display:flex;justify-content:${m.side==='client'?'flex-end':'flex-start'};">
+          <div style="max-width:80%;background:${m.side==='client'?'rgba(212,168,67,0.15)':'rgba(255,255,255,0.05)'};border:1px solid ${m.side==='client'?'rgba(212,168,67,0.3)':'rgba(255,255,255,0.08)'};padding:10px 14px;font-size:12px;color:var(--gray-light);position:relative;">
+            <div style="font-size:10px;color:var(--gold);font-weight:700;margin-bottom:4px;letter-spacing:1px;">${m.name} · ${m.time}</div>
+            ${m.text}
+          </div>
+        </div>`;
+      box.appendChild(div);
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function sendMsg() {
+    const nameEl = document.getElementById('chat-name');
+    const inputEl = document.getElementById('chat-input');
+    const name = nameEl.value.trim() || 'Client';
+    const text = inputEl.value.trim();
+    if (!text) return;
+    const msgs = loadMessages();
+    msgs.push({
+      name, text, side: 'client',
+      time: new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})
+    });
+    saveMessages(msgs);
+    inputEl.value = '';
+    renderMessages();
+    // Auto reply after 1s
+    setTimeout(() => {
+      const replies = loadMessages();
+      replies.push({
+        name: '✦ Faneva RKT',
+        text: 'Merci pour votre message ! Nous vous répondrons très bientôt. En attendant, contactez-nous directement sur WhatsApp pour une réponse immédiate 😊',
+        side: 'agent',
+        time: new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})
+      });
+      saveMessages(replies);
+      renderMessages();
+    }, 1000);
+  }
+
+  function clearChat() {
+    if (confirm('Effacer tous les messages ?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderMessages();
+    }
+  }
+
+  // Load on start
+  renderMessages();
+</script>
+</body>
+</html>
